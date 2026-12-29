@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire Pipeline Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="24" height="24" rx="4" fill="white"/>
+                <path d="M7 12L11 16L17 8" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            SmartHire Engine
+        </div>
+        <div class="nav-links">
+            <span class="version-tag">v3.0.4-stable</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Configuration Column -->
+        <div class="config-panel">
+            <div class="section-block">
+                <div class="section-header">
+                    <h2>Job Specification</h2>
+                    <p>Enter the target role requirements.</p>
+                </div>
+                <textarea id="jd-input" placeholder="Paste target JD here... (Minimum 100 words processed by backend limit)"></textarea>
+            </div>
+
+            <div class="section-block mt-6">
+                <div class="section-header">
+                    <h2>Candidate Pool</h2>
+                    <p>Upload .pdf or .txt CVs to evaluate.</p>
+                </div>
+                
+                <div id="dropzone" class="file-uploader">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Drag files here or <span>browse</span></p>
+                    <input type="file" id="file-upload" multiple accept=".txt,.pdf" hidden>
+                </div>
+
+                <div id="candidate-list" class="candidate-stack mt-4">
+                    <!-- JS renders candidate items here -->
+                </div>
+
+                <div class="config-actions mt-4">
+                    <button class="btn-ghost" id="add-manual-btn">
+                        <i class="fa-solid fa-plus"></i> Manual entry
+                    </button>
+                    <button class="btn-primary" id="run-pipeline-btn">
+                        Run Pipeline
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Column -->
+        <div class="output-panel">
+            <div class="output-header">
+                <h2>Pipeline Telemetry</h2>
+                <div id="pipeline-status" class="status-pill status-idle">Awaiting execution</div>
+            </div>
+
+            <div id="loader-state" class="loader-box hidden">
+                <div class="spinner"></div>
+                <span id="loader-text">Compiling evaluation arrays...</span>
+            </div>
+
+            <div id="metrics-bar" class="metrics-grid hidden">
+                <div class="metric-item">
+                    <span class="m-label">Input</span>
+                    <span class="m-val" id="m-total">0</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Pass TF-IDF</span>
+                    <span class="m-val" id="m-s1">0</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Pass Semantic</span>
+                    <span class="m-val" id="m-s2">0</span>
+                </div>
+                <div class="metric-item highlight">
+                    <span class="m-label">Hires</span>
+                    <span class="m-val" id="m-hires">0</span>
+                </div>
+            </div>
+
+            <div id="results-container" class="results-stream mt-4">
+                <div class="empty-layout">
+                    <div class="empty-graphic"></div>
+                    <h3>No Output</h3>
+                    <p>Provide a JD and candidates to run the Multi-Model pipeline.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
